@@ -1,0 +1,49 @@
+cat > .gitignore <<'EOF'
+# IntelliJ IDEA / PyCharm
+.idea/
+*.iml
+
+# Java build files
+out/
+target/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python build and test files
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Chroma generated database
+chroma_db/
+*.sqlite3
+*.db
+
+# Temporary files
+tempCodeRunnerFile.py
+*.tmp
+*.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+EOF

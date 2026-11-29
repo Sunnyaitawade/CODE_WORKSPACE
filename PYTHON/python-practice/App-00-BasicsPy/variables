@@ -1,0 +1,7 @@
+x= 10
+y=20
+print(x*y)
+a,b,c =10,'sunny',"x"
+print(a)
+print(b)
+print(c)
