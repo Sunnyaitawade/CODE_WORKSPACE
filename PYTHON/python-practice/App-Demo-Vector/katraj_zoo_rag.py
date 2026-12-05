@@ -6,6 +6,10 @@ from dotenv import load_dotenv
 load_dotenv()
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+# Validate API key
+if not OPENAI_API_KEY:
+    raise ValueError("OPENAI_API_KEY is missing. Check your .env file")
+
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL")
 LLM_MODEL = os.getenv("LLM_MODEL")
 # get open ai embedding model
@@ -31,7 +35,7 @@ def ask_question(question) :
         model=embedding_model,
         input=question
     )
-    print(f"Response: {response}")
+    print(f"converted question to embeddings response: {response}")
 
     question_embedding = response.data[0].embedding
 
@@ -46,7 +50,7 @@ def ask_question(question) :
 
     context = "\n".join(documents)
 
-    print(context)
+    print(f"context:: {context}")
 
     prompt = f"""
        You are a helpful AI assistant for Katraj Zoo.
@@ -66,10 +70,11 @@ def ask_question(question) :
 
        Answer:
        """
+    print(f"prompt:: {prompt}")
     # generation
     response = client.responses.create(
         model=llm_model,
         input=prompt
     )
-
+    print("AI Answer:", response.output_text)
     return response.output_text
